@@ -6,18 +6,25 @@ export default StyleSheet.create({
     },
 
     v1: {
-        flex:1,
         flexDirection: "row",
         gap: 10,
         justifyContent: "space-around",
         paddingTop: 10,
+        marginBottom: 15,
+    },
+    v3: {
+        flexDirection: "row",
+        gap: 10,
+        justifyContent: "space-around",
+        paddingTop: 10,
+        marginBottom: 15,
     },
 
     botao: {
         backgroundColor: "#fff",
         borderColor: "#66E4D6",
         borderWidth: 5,
-        borderRadius: 15,
+        borderRadius: 25,
         padding: 2,
         width: 150,
         height: 90,
@@ -26,7 +33,6 @@ export default StyleSheet.create({
         shadowColor: "#000",
         shadowOffset: { width: 0, height: 3},
         shadowOpacity: 0.25,
-        borderRadius: 5,
         elevation: 5,
     },
 
@@ -34,7 +40,7 @@ export default StyleSheet.create({
         backgroundColor: "#fff",
         borderColor: "#66E4D6",
         borderWidth: 5,
-        borderRadius: 15,
+        borderRadius: 25,
         padding: 2,
         width: 150,
         height: 190,
@@ -43,19 +49,21 @@ export default StyleSheet.create({
         shadowColor: "#000",
         shadowOffset: { width: 0, height: 3},
         shadowOpacity: 0.25,
-        borderRadius: 5,
         elevation: 5,
     },
 
     botaoText: {
         textAlign: 'center',
-        marginBottom: 8,
+        marginBottom: 5,
         fontWeight: 'bold',
-        color: '#003333',
+        fontSize: 20,
+        color: '#66E4D6',
     },
 
     botaoPressed: {
         transform: [{ scale: 0.96 }],
+        borderColor: '#58c7bc',
+        borderWidth: 6,
         shadowOffset: { width: 0, height: 1 },
         shadowOpacity: 0.12,
         elevation: 2,
@@ -63,30 +71,31 @@ export default StyleSheet.create({
 
     botaoMPressed: {
         transform: [{ scale: 0.96 }],
+        borderColor: '#58c7bc',
+        borderWidth: 6,
         shadowOffset: { width: 0, height: 1 },
         shadowOpacity: 0.12,
         elevation: 2,
     },
 
     v2: {
-        flex:0.5,
         flexDirection: "row",
         gap: 10,
         justifyContent: "space-around",
+        marginBottom: 15,
     },
-
-    v3: {
-        flex:1,
-        flexDirection: "row",
-        gap: 10,
-        justifyContent: "space-around",
-    },
-
     v4: {
-        flex:0.5,
         flexDirection: "row",
         gap: 10,
         justifyContent: "space-around",
+        marginBottom: 15,
     },
+    v5: {
+        flexDirection: "row",
+        gap: 10,
+        justifyContent: "space-around",
+        marginBottom: 15,
+    },
+
 
   });
