@@ -9,12 +9,13 @@ import {
   Image,
   Alert,
   Modal,
+  Platform,
 } from "react-native";
 import styles from "./style";
 import * as ImagePicker from "expo-image-picker";
 import { Ionicons } from "@expo/vector-icons";
 import * as Notifications from "expo-notifications";
-import { Audio } from "expo-av";
+import { useAudioPlayer } from "expo-audio";
 
 export default function Remedio({ route }) {
   const [imagem, setImagem] = useState(null);
@@ -26,16 +27,28 @@ export default function Remedio({ route }) {
   const [historyModalVisible, setHistoryModalVisible] = useState(false);
   const [history, setHistory] = useState([]);
 
-  Notifications.setNotificationHandler({
-    handleNotification: async () => ({
-      shouldShowAlert: true,
-      shouldPlaySound: true,
-      shouldSetBadge: false,
-    }),
-  });
-
   useEffect(() => {
-    pedirPermissaoNotificacao();
+    const setup = async () => {
+      Notifications.setNotificationHandler({
+        handleNotification: async () => ({
+          shouldShowAlert: true,
+          shouldPlaySound: true,
+          shouldSetBadge: false,
+        }),
+      });
+
+      if (Platform.OS === "android") {
+        await Notifications.setNotificationChannelAsync("remedios", {
+          name: "Lembretes de remédio",
+          importance: Notifications.AndroidImportance.HIGH,
+          sound: "default",
+        });
+      }
+
+      await pedirPermissaoNotificacao();
+    };
+
+    setup();
   }, []);
 
   const pedirPermissaoNotificacao = async () => {
@@ -46,28 +59,36 @@ export default function Remedio({ route }) {
     }
   };
 
-  const tocarSom = async () => {
-    const { sound } = await Audio.Sound.createAsync(
-      require("../../../assets/sounds/sound-effect-file-ring-mp3.mp3"),
-    );
+  const player = useAudioPlayer(
+    require("./../../../assets/sounds/sound-effect-file-ring-mp3.mp3"),
+  );
 
-    await sound.playAsync();
+  const tocarSom = async () => {
+    try {
+      player.seekTo(0);
+      player.play();
+    } catch (e) {
+      console.log("Erro ao tocar som:", e);
+    }
   };
 
   const agendarNotificacao = async (nome, horarioRemedio) => {
+    if (Platform.OS === "web") return;
+
     const [hora, minuto] = horarioRemedio.split(":");
 
     await Notifications.scheduleNotificationAsync({
       content: {
         title: "Hora do remédio 💊",
         body: `Tomar ${nome}`,
-        sound: true,
+        sound: "default", // <- aqui
+        ...(Platform.OS === "android" && { channelId: "remedios" }), // <- aqui
       },
-
       trigger: {
         hour: parseInt(hora),
         minute: parseInt(minuto),
         repeats: true,
+        ...(Platform.OS === "android" && { channelId: "remedios" }), // <- aqui
       },
     });
   };
@@ -298,6 +319,17 @@ export default function Remedio({ route }) {
                     <Text style={styles.historyItemTitle}>
                       {item.nomeRemedio || "Sem nome"}
                     </Text>
+                    {item.imagem && (
+                      <Image
+                        source={{ uri: item.imagem }}
+                        style={{
+                          width: "100%",
+                          height: 120,
+                          borderRadius: 8,
+                          marginBottom: 6,
+                        }}
+                      />
+                    )}
                     <Text style={styles.historyItemText}>
                       Dosagem: {item.dosagem || "-"}
                     </Text>
