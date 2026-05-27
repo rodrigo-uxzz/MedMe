@@ -1,9 +1,20 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { StatusBar } from "expo-status-bar";
-import { Text, View, TextInput, Pressable, ScrollView, Image, Alert, Modal } from "react-native";
+import {
+  Text,
+  View,
+  TextInput,
+  Pressable,
+  ScrollView,
+  Image,
+  Alert,
+  Modal,
+} from "react-native";
 import styles from "./style";
 import * as ImagePicker from "expo-image-picker";
 import { Ionicons } from "@expo/vector-icons";
+import * as Notifications from "expo-notifications";
+import { Audio } from "expo-av";
 
 export default function Remedio({ route }) {
   const [imagem, setImagem] = useState(null);
@@ -15,15 +26,53 @@ export default function Remedio({ route }) {
   const [historyModalVisible, setHistoryModalVisible] = useState(false);
   const [history, setHistory] = useState([]);
 
-  const resetForm = () => {
-    setImagem(null);
-    setNomeRemedio("");
-    setDosagem("");
-    setQuantidade("");
-    setHorario("");
+  Notifications.setNotificationHandler({
+    handleNotification: async () => ({
+      shouldShowAlert: true,
+      shouldPlaySound: true,
+      shouldSetBadge: false,
+    }),
+  });
+
+  useEffect(() => {
+    pedirPermissaoNotificacao();
+  }, []);
+
+  const pedirPermissaoNotificacao = async () => {
+    const { status } = await Notifications.requestPermissionsAsync();
+
+    if (status !== "granted") {
+      Alert.alert("Permissão negada", "Ative as notificações.");
+    }
   };
 
-  const handleConfirm = () => {
+  const tocarSom = async () => {
+    const { sound } = await Audio.Sound.createAsync(
+      require("../../../assets/sounds/sound-effect-file-ring-mp3.mp3"),
+    );
+
+    await sound.playAsync();
+  };
+
+  const agendarNotificacao = async (nome, horarioRemedio) => {
+    const [hora, minuto] = horarioRemedio.split(":");
+
+    await Notifications.scheduleNotificationAsync({
+      content: {
+        title: "Hora do remédio 💊",
+        body: `Tomar ${nome}`,
+        sound: true,
+      },
+
+      trigger: {
+        hour: parseInt(hora),
+        minute: parseInt(minuto),
+        repeats: true,
+      },
+    });
+  };
+
+  const handleConfirm = async () => {
     const entry = {
       id: Date.now().toString(),
       imagem,
@@ -32,10 +81,38 @@ export default function Remedio({ route }) {
       quantidade,
       horario,
     };
-    setHistory(prev => [entry, ...prev]);
+
+    setHistory((prev) => [entry, ...prev]);
+
+    // tocar som
+    await tocarSom();
+
+    // notificação
+    await agendarNotificacao(nomeRemedio, horario);
+
     setModalVisible(false);
+
     resetForm();
-    Alert.alert("Confirmado", "Informações registradas com sucesso.");
+
+    Alert.alert("Confirmado", "Medicamento cadastrado.");
+  };
+
+  const formatarHorario = (texto) => {
+    const numeros = texto.replace(/\D/g, "");
+
+    if (numeros.length <= 2) {
+      return numeros;
+    }
+
+    return `${numeros.slice(0, 2)}:${numeros.slice(2, 4)}`;
+  };
+
+  const resetForm = () => {
+    setImagem(null);
+    setNomeRemedio("");
+    setDosagem("");
+    setQuantidade("");
+    setHorario("");
   };
 
   const solicitarPermissoes = async () => {
@@ -43,7 +120,10 @@ export default function Remedio({ route }) {
     const galeria = await ImagePicker.requestMediaLibraryPermissionsAsync();
 
     if (camera.status !== "granted" || galeria.status !== "granted") {
-      Alert.alert("Permissão negada", "É necessário permitir acesso à câmera e galeria.");
+      Alert.alert(
+        "Permissão negada",
+        "É necessário permitir acesso à câmera e galeria.",
+      );
       return false;
     }
 
@@ -84,7 +164,10 @@ export default function Remedio({ route }) {
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <View style={styles.card}>
         <Text style={styles.titulo}>Remédio</Text>
-        <Text style={styles.description}>Adicione a foto do comprimido ou embalagem e preencha os dados do horário.</Text>
+        <Text style={styles.description}>
+          Adicione a foto do comprimido ou embalagem e preencha os dados do
+          horário.
+        </Text>
 
         <View style={styles.photoBox}>
           <Text style={styles.sectionTitle}>Foto do remédio</Text>
@@ -137,14 +220,22 @@ export default function Remedio({ route }) {
             placeholder="Ex: 08:00"
             placeholderTextColor="#9EA3B0"
             value={horario}
-            onChangeText={setHorario}
+            keyboardType="numeric"
+            maxLength={5}
+            onChangeText={(text) => setHorario(formatarHorario(text))}
           />
 
-          <Pressable style={styles.submitButton} onPress={() => setModalVisible(true)}>
+          <Pressable
+            style={styles.submitButton}
+            onPress={() => setModalVisible(true)}
+          >
             <Text style={styles.submitButtonText}>Cadastrar</Text>
           </Pressable>
 
-          <Pressable style={styles.historyButton} onPress={() => setHistoryModalVisible(true)}>
+          <Pressable
+            style={styles.historyButton}
+            onPress={() => setHistoryModalVisible(true)}
+          >
             <Text style={styles.historyButtonText}>Histórico de cadastros</Text>
           </Pressable>
         </View>
@@ -172,17 +263,19 @@ export default function Remedio({ route }) {
             </View>
             <View style={styles.modalRow}>
               <Text style={styles.modalLabel}>Foto:</Text>
-              <Text style={styles.modalText}>{imagem ? "Selecionada" : "Não selecionada"}</Text>
+              <Text style={styles.modalText}>
+                {imagem ? "Selecionada" : "Não selecionada"}
+              </Text>
             </View>
 
-            <Pressable
-              style={styles.confirmButton}
-              onPress={handleConfirm}
-            >
+            <Pressable style={styles.confirmButton} onPress={handleConfirm}>
               <Text style={styles.confirmButtonText}>Confirmar</Text>
             </Pressable>
 
-            <Pressable style={styles.cancelButton} onPress={() => setModalVisible(false)}>
+            <Pressable
+              style={styles.cancelButton}
+              onPress={() => setModalVisible(false)}
+            >
               <Text style={styles.cancelButtonText}>Voltar</Text>
             </Pressable>
           </View>
@@ -196,18 +289,32 @@ export default function Remedio({ route }) {
             {history.length === 0 ? (
               <Text style={styles.modalText}>Nenhum cadastro ainda.</Text>
             ) : (
-              <ScrollView style={styles.historyList} contentContainerStyle={styles.historyListContent}>
-                {history.map(item => (
+              <ScrollView
+                style={styles.historyList}
+                contentContainerStyle={styles.historyListContent}
+              >
+                {history.map((item) => (
                   <View style={styles.historyItem} key={item.id}>
-                    <Text style={styles.historyItemTitle}>{item.nomeRemedio || "Sem nome"}</Text>
-                    <Text style={styles.historyItemText}>Dosagem: {item.dosagem || "-"}</Text>
-                    <Text style={styles.historyItemText}>Quantidade: {item.quantidade || "-"}</Text>
-                    <Text style={styles.historyItemText}>Hora: {item.horario || "-"}</Text>
+                    <Text style={styles.historyItemTitle}>
+                      {item.nomeRemedio || "Sem nome"}
+                    </Text>
+                    <Text style={styles.historyItemText}>
+                      Dosagem: {item.dosagem || "-"}
+                    </Text>
+                    <Text style={styles.historyItemText}>
+                      Quantidade: {item.quantidade || "-"}
+                    </Text>
+                    <Text style={styles.historyItemText}>
+                      Hora: {item.horario || "-"}
+                    </Text>
                   </View>
                 ))}
               </ScrollView>
             )}
-            <Pressable style={styles.cancelButton} onPress={() => setHistoryModalVisible(false)}>
+            <Pressable
+              style={styles.cancelButton}
+              onPress={() => setHistoryModalVisible(false)}
+            >
               <Text style={styles.cancelButtonText}>Fechar</Text>
             </Pressable>
           </View>
