@@ -1,101 +1,70 @@
-import { StyleSheet, Dimensions } from 'react-native';
-
-const { width } = Dimensions.get('window');
+import { StyleSheet } from 'react-native';
 
 export default StyleSheet.create({
 
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: '#ffffff',
     alignItems: 'center',
-    paddingTop: 60,
+    paddingTop: 20,
   },
 
   cardPrincipal: {
     width: '85%',
-    height: '55%',
+    height: '75%',
     backgroundColor: '#BBDEFB',
-    borderRadius: 25,
+    borderRadius: 30,
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingVertical: 20,
-    overflow: 'hidden',
   },
 
   tagObjetivo: {
     backgroundColor: '#4DD0E1',
     paddingHorizontal: 30,
-    paddingVertical: 10,
+    paddingVertical: 12,
     borderRadius: 12,
   },
 
   tagFaltam: {
     backgroundColor: '#4DD0E1',
     paddingHorizontal: 30,
-    paddingVertical: 10,
+    paddingVertical: 12,
     borderRadius: 12,
   },
 
   textTag: {
     color: '#fff',
+    fontSize: 20,
     fontWeight: 'bold',
-    fontSize: 18,
   },
 
   areaGarrafa: {
     flex: 1,
-    width: '100%',
     justifyContent: 'center',
     alignItems: 'center',
   },
 
-  /* GARRAFA RESPONSIVA */
-  garrafa: {
-
-    width: width * 0.24,
-
-    borderWidth: 4,
-    borderColor: '#fff',
-
-    borderTopLeftRadius: 60,
-    borderTopRightRadius: 60,
-
-    borderBottomLeftRadius: 35,
-    borderBottomRightRadius: 35,
-
-    overflow: 'hidden',
-
+  garrafaContainer: {
     justifyContent: 'center',
     alignItems: 'center',
-
-    backgroundColor: 'rgba(255,255,255,0.15)',
-
-    position: 'relative',
   },
 
-  /* ÁGUA */
-  agua: {
+  textCenter: {
     position: 'absolute',
-    bottom: 0,
-
-    width: '100%',
-
-    backgroundColor: '#4DD0E1',
-
-    borderBottomLeftRadius: 30,
-    borderBottomRightRadius: 30,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 
   textAgua: {
     color: '#fff',
-    fontSize: 26,
+    fontSize: 28,
     fontWeight: 'bold',
-    zIndex: 2,
   },
 
   gridBotoes: {
     width: '85%',
-    marginTop: 30,
+    marginTop: 25,
   },
 
   row: {
@@ -107,7 +76,7 @@ export default StyleSheet.create({
   botao: {
     backgroundColor: '#4DD0E1',
     width: '48%',
-    paddingVertical: 16,
+    paddingVertical: 14,
     borderRadius: 12,
     alignItems: 'center',
   },

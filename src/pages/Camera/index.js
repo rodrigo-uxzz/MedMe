@@ -99,7 +99,7 @@ export default function Camera({ route, navigation }) {
 
         {/* FOOTER */}
         <Button 
-        label="Cadastrar" 
+        label="Finalizar Cadastro" 
         onPress= {salvarCadastro} 
         />
 
@@ -113,17 +113,6 @@ export default function Camera({ route, navigation }) {
             Entre aqui.
             </Text>
         </Pressable>
-        </View>
-        
-        <View style={styles.footer}>
-
-          <Pressable style={styles.proximo}>
-            <Text style={styles.pular}>Próximo</Text>
-
-            <View style={styles.circulo}>
-              <Text style={styles.seta}>{">"}</Text>
-            </View>
-          </Pressable>
         </View>
 
         </View>
