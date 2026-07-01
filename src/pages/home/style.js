@@ -1,101 +1,104 @@
-import { StyleSheet,} from 'react-native';
+import { StyleSheet } from 'react-native';
 
 export default StyleSheet.create({
-    container: {
-      flex: 1,
-    },
+  container: {
+    flex: 1,
+    backgroundColor: '#F5F7F9',
+    paddingHorizontal: 16,
+  },
 
-    v1: {
-        flexDirection: "row",
-        gap: 10,
-        justifyContent: "space-around",
-        paddingTop: 10,
-        marginBottom: 15,
-    },
-    v3: {
-        flexDirection: "row",
-        gap: 10,
-        justifyContent: "space-around",
-        paddingTop: 10,
-        marginBottom: 15,
-    },
+  v1: {
+    flexDirection: "row",
+    gap: 14,
+    paddingTop: 16,
+    marginBottom: 16,
+  },
+  v2: {
+    flexDirection: "row",
+    gap: 14,
+    marginBottom: 16,
+  },
+  v3: {
+    flexDirection: "row",
+    gap: 14,
+    marginBottom: 16,
+  },
+  v4: {
+    flexDirection: "row",
+    gap: 14,
+    marginBottom: 16,
+  },
+  v5: {
+    flexDirection: "row",
+    gap: 14,
+    marginBottom: 16,
+  },
 
-    botao: {
-        backgroundColor: "#fff",
-        borderColor: "#66E4D6",
-        borderWidth: 5,
-        borderRadius: 25,
-        padding: 2,
-        width: 150,
-        height: 90,
-        justifyContent: 'flex-end',
-        alignItems: 'center',
-        shadowColor: "#000",
-        shadowOffset: { width: 0, height: 3},
-        shadowOpacity: 0.25,
-        elevation: 5,
-    },
+  coluna: {
+    flex: 1,
+    gap: 14,
+  },
 
-    botaoM: {
-        backgroundColor: "#fff",
-        borderColor: "#66E4D6",
-        borderWidth: 5,
-        borderRadius: 25,
-        padding: 2,
-        width: 150,
-        height: 190,
-        justifyContent: 'flex-end',
-        alignItems: 'center',
-        shadowColor: "#000",
-        shadowOffset: { width: 0, height: 3},
-        shadowOpacity: 0.25,
-        elevation: 5,
-    },
+  botao: {
+    flex: 1,
+    backgroundColor: "#fff",
+    borderColor: "#66E4D6",
+    borderWidth: 3,
+    borderRadius: 20,
+    paddingVertical: 16,
+    paddingHorizontal: 8,
+    minHeight: 110,
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: 8,
+    overflow: 'hidden',
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.12,
+    elevation: 4,
+  },
 
-    botaoText: {
-        textAlign: 'center',
-        marginBottom: 5,
-        fontWeight: 'bold',
-        fontSize: 20,
-        color: '#66E4D6',
-    },
+  botaoM: {
+    flex: 1,
+    backgroundColor: "#fff",
+    borderColor: "#66E4D6",
+    borderWidth: 3,
+    borderRadius: 20,
+    paddingVertical: 18,
+    paddingHorizontal: 8,
+    minHeight: 234,
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: 10,
+    overflow: 'hidden',
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.12,
+    elevation: 4,
+  },
 
-    botaoPressed: {
-        transform: [{ scale: 0.96 }],
-        borderColor: '#58c7bc',
-        borderWidth: 6,
-        shadowOffset: { width: 0, height: 1 },
-        shadowOpacity: 0.12,
-        elevation: 2,
-    },
+  botaoText: {
+    textAlign: 'center',
+    fontWeight: '600',
+    fontSize: 18,
+    color: '#3EC9BB',
+  },
 
-    botaoMPressed: {
-        transform: [{ scale: 0.96 }],
-        borderColor: '#58c7bc',
-        borderWidth: 6,
-        shadowOffset: { width: 0, height: 1 },
-        shadowOpacity: 0.12,
-        elevation: 2,
-    },
+  botaoPressed: {
+    transform: [{ scale: 0.96 }],
+    backgroundColor: '#F0FDFB',
+    borderColor: '#58c7bc',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.08,
+    elevation: 1,
+  },
 
-    v2: {
-        flexDirection: "row",
-        gap: 10,
-        justifyContent: "space-around",
-        marginBottom: 15,
-    },
-    v4: {
-        flexDirection: "row",
-        gap: 10,
-        justifyContent: "space-around",
-        marginBottom: 15,
-    },
-    v5: {
-        flexDirection: "row",
-        gap: 10,
-        justifyContent: "space-around",
-        marginBottom: 15,
-    },
-
-
-  });
+  botaoMPressed: {
+    transform: [{ scale: 0.96 }],
+    backgroundColor: '#F0FDFB',
+    borderColor: '#58c7bc',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.08,
+    elevation: 1,
+  },
+});

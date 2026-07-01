@@ -1,5 +1,5 @@
 import { StatusBar } from 'expo-status-bar';
-import {Text, View, Image, Pressable, KeyboardAvoidingView, ScrollView, Platform, Alert} from 'react-native';
+import { Text, View, Image, Pressable, KeyboardAvoidingView, ScrollView, Platform, Alert } from 'react-native';
 import { useState } from 'react';
 import styles from './style.js';
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -15,36 +15,29 @@ export default function Cadastro() {
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
 
-  const salvarCadastro = () => {
+  const salvarCadastro = async () => {
     if (!nome || !email || !senha) {
       Alert.alert('Preencha todos os campos');
       return;
     }
-  
-    navigation.navigate('Camera', {
-      nome,
-      email,
-      senha,
-    });
+
+    try {
+      const usuario = { nome, email, senha };
+
+      await AsyncStorage.setItem('@Usuario', JSON.stringify(usuario));
+
+      Alert.alert('Conta criada com sucesso!');
+      navigation.navigate('Login');
+    } catch (error) {
+      console.log('Erro ao salvar cadastro:', error);
+      Alert.alert('Erro ao criar conta, tente novamente.');
+    }
   };
 
-  // const salvarCadastro = async () => {
-  //   if (!nome || !email || !senha) {
-  //     console.log('Preencha todos os campos');
-  //     return;
-  //   }
-    
-  //   const usuario = { nome, email, senha };
+  const voltar = () => {
+    navigation.navigate('Login');
+  };
 
-  //   await AsyncStorage.setItem('@Usuario', JSON.stringify(usuario));
-
-  //   Alert.alert('Conta criada com sucesso!');
-  //   navigation.navigate('Login');
-  //   };
-
-  // const voltar = () => {
-  //   navigation.navigate('Login');
-  // };
   return (
     <KeyboardAvoidingView 
       style={{flex: 1,}} 
@@ -63,26 +56,26 @@ export default function Cadastro() {
             <Text style={styles.subTitulo}>Crie sua conta para acessar</Text>
         
             <Input 
-            placeholder="Digite seu nome"
-            value={nome}
-            onChangeText={setNome}
+              placeholder="Digite seu nome"
+              value={nome}
+              onChangeText={setNome}
             />
             <Input 
-            placeholder="Digite seu e-mail" 
-            keyboardType="email-address"
-            value={email}
-            onChangeText={setEmail}
+              placeholder="Digite seu e-mail" 
+              keyboardType="email-address"
+              value={email}
+              onChangeText={setEmail}
             />
             <Input 
-            placeholder="Crie uma senha" 
-            secureTextEntry 
-            value={senha}
-            onChangeText={setSenha}
+              placeholder="Crie uma senha" 
+              secureTextEntry 
+              value={senha}
+              onChangeText={setSenha}
             />
 
             <Button 
-            label="Cadastrar" 
-            onPress= {salvarCadastro} 
+              label="Cadastrar" 
+              onPress={salvarCadastro} 
             />
 
           </View>
@@ -92,19 +85,17 @@ export default function Cadastro() {
               Já tem uma conta?
             </Text>
 
-            <Pressable onPress={() => voltar()}>
+            <Pressable onPress={voltar}>
               <Text style={styles.footerLink}>
                 Entre aqui.
               </Text>
             </Pressable>
           </View>
 
-                
-            <StatusBar style="auto" />
+          <StatusBar style="auto" />
         </View>
 
       </ScrollView>
     </KeyboardAvoidingView>
   );
 }
-
